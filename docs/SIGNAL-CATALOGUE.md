@@ -23,6 +23,7 @@ verdict) is flagged per member where one exists.
 - Readability — Flesch, Flesch-Kincaid grade, Gunning Fog, SMOG, ARI
 - Writing quality — passive %, sentence variety, transitions, hedging, academic tone
 - Vocabulary richness (type-token ratio, hapax), word/bigram/trigram frequency
+- `word_analysis` block — top terms with counts + relative size (for word-cloud rendering), hapax, bigrams/trigrams; top-level `lexical_diversity` (0–1)
 - Self-plagiarism (reused passages), citation anomalies, style-shift detection
 - Reference verification — broken URLs, unresolved DOIs, orphan/missing-in-text citations
 - Granular sentiment (doc → section → paragraph → sentence), named entities (NER)
@@ -64,6 +65,7 @@ verdict) is flagged per member where one exists.
 **Headline: Delivery quality score (0–100)** — clarity · depth · balance · pace.
 - Transcript + language; speaking rate (WPM) + pace category; filler-word count/rate
 - Silence ratio + actual speaking time; speaker diarization → per-speaker talk-time share + balance
+- **Prosody** (`[prosody]` extra) — median F0, pitch IQR/range in semitones, monotone-window share, RMS volume stats and active-speech volume variability; per-speaker prosody when diarized. Descriptive signals, not a reading/quality verdict.
 - **Delivery only** — captures the transcript but does *not* assess content (topic / on-topic / summary; "depth" = avg words per segment). For content, route the transcript through document-analyser, or assess against an assignment in `assessment-lens` (where rubric grading lives — see ADR-0001).
 
 ### video-analyser — video (`.mp4 .mov …`)

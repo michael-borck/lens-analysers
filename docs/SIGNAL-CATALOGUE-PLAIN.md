@@ -40,6 +40,7 @@ them as a smart highlighter, not an examiner.
 - Whether passages have been reused from elsewhere in the same piece.
 - Whether the references are real, correctly cited, and actually appear in the text (and whether any links are dead).
 - The overall emotional tone, and the people, places and organisations mentioned.
+- Which terms and phrases dominate, and how varied the vocabulary is.
 - Sentences that seem out of place — as if pasted in from somewhere else.
 - A *weak* hint about whether the writing reads like AI produced it — worth a closer look at most, never proof, and (since using AI is fine) not the main event.
 
@@ -68,13 +69,11 @@ said.)
 
 **A video — for example a recorded presentation or viva.** Everything from the
 audio above, plus the structure of the video (where the scenes change), the
-picture quality, and any text on screen — handy for slides and captions.
-**And, if you give it a marking rubric, it can go further and mark the content:**
-an AI reads the spoken words *and* what's on screen together and judges things
-like whether the talk stayed on-topic and relevant, then writes feedback (for the
-student or the marker). Because it sees the words and the visuals side by side, it
-can also point out when the slides don't match what's being said — which is
-exactly the kind of thing that matters for a recorded viva.
+picture quality, and any text on screen — handy for slides and captions. It can
+also write a contact sheet, a keyframe index and an animated GIF for quick review.
+With the optional prosody extra, the audio tool reports pitch and volume variation
+(flat vs expressive, steady vs uneven). A lens can map these signals to your
+rubric as observations, but the human still assigns every mark.
 
 **An image or photo.** We can notice the picture quality, the hidden camera/phone
 details (and when and where it was taken), whether it's a copy of another image,
