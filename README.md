@@ -31,7 +31,7 @@ Within the engines there's a second distinction that matters for routing:
 
 | Package | Version | Handles | Extensions | Routable | Links |
 |---|---|---|---|---|---|
-| [cite-analyser](https://github.com/michael-borck/cite-analyser) | 0.2.2 | text, document | `.txt`, `.md`, `.pdf`, `.docx` | auto | [PyPI](https://pypi.org/project/cite-analyser/) · [repo](https://github.com/michael-borck/cite-analyser) |
+| [cite-analyser](https://github.com/michael-borck/cite-analyser) | 0.3.0 | text, document | `.txt`, `.md`, `.pdf`, `.docx` | auto | [PyPI](https://pypi.org/project/cite-analyser/) · [repo](https://github.com/michael-borck/cite-analyser) |
 | [code-analyser](https://github.com/michael-borck/code-analyser) | 1.4.0 | source code — style, complexity, quality | `.py`, `.js`, `.ts`, `.tsx`, `.jsx`, `.html`, `.css`, `.scss`, `.sql`, `.ipynb` | auto | [PyPI](https://pypi.org/project/code-analyser/) · [repo](https://github.com/michael-borck/code-analyser) |
 | [diagram-analyser](https://github.com/michael-borck/diagram-analyser) | 0.3.0 | mermaid / PlantUML / Graphviz / drawio — nodes, edges, cycles, depth, naming | `.mmd`, `.mermaid`, `.puml`, `.plantuml`, `.dot`, `.gv`, `.drawio` | auto | [PyPI](https://pypi.org/project/diagram-analyser/) · [repo](https://github.com/michael-borck/diagram-analyser) |
 | [document-analyser](https://github.com/michael-borck/document-analyser) | 0.11.0 | PDF, DOCX, PPTX, TXT, MD — text, readability, .pptx slide-design | `.pdf`, `.docx`, `.pptx`, `.txt`, `.md`, `.qmd`, `.rst` | auto | [PyPI](https://pypi.org/project/document-analyser/) · [repo](https://github.com/michael-borck/document-analyser) |
