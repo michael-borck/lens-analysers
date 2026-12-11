@@ -1,6 +1,6 @@
 # ADR-0002: Docling is the family's extraction layer, run locally or on a trusted server
 
-**Status:** Proposed (benchmark run 2026-12-09 and 2026-12-10, see "Benchmark results"; decision pending)
+**Status:** Accepted (2026-12-11; benchmark run 2026-12-09 and 2026-12-10, see "Benchmark results")
 **Date:** 2026-12-09
 **Deciders:** Michael Borck (with Claude)
 **Evidence:**
@@ -327,6 +327,33 @@ ground truth. Items 5 and 6 are measured.
 - The change is recorded as a design cycle in the paper: the Round 1 misses
   are the evidence, the benchmark is the evaluation.
 
+## Implementation notes (`lens-extract` 0.1.0, 2026-12-11)
+
+The first build of `lens-extract` settled four points the decision left open.
+
+- **It reproduces the benchmark.** Through the server, the Newcastle report
+  gives the same 4,171 units in the same order as benchmark run `remote-a`.
+  Locally (CPU, 2.155.0 set), pages 1 to 12 give the same 457 units as run
+  `cpu-2155`, and a second local run gives a byte-identical document.
+- **Origin is checked against the file.** A `DoclingDocument` does not say
+  which items were read by OCR. For a PDF, `lens-extract` looks for
+  characters in the PDF text layer under each span's bounding box (PDFium, no
+  model): none means the span was read by OCR. In the Newcastle report this
+  labels 40 of 4,171 spans as OCR, including a scanned, signed declaration
+  page whose OCR text is partly garbled. Audio and video are `asr`, image
+  files are `ocr`, and a stored document without its source file is
+  `unknown`.
+- **A paragraph over a page break keeps both pages.** Each span has one
+  segment per place it is printed, with character offsets, so an offset maps
+  to the page it is printed on. This closes the third weakness above.
+- **The record holds package versions, not model file hashes.** The models
+  are fixed by the pinned `docling` and `docling-ibm-models` versions. Hashes
+  of the model files are not recorded yet.
+
+The core install needs only `docling-core`, `httpx` and `pypdfium2`, so remote
+mode and reading stored extractions work without Docling or PyTorch. Docling
+itself is the `local` extra, pinned to the 2.155.0 set.
+
 ## Alternatives considered
 
 - **Keep the current stack and extend the PyMuPDF pass** (paragraphs, tables,
@@ -382,9 +409,10 @@ ground truth. Items 5 and 6 are measured.
   a queued job with progress, and remote or overnight runs are normal.
 - The keyword matcher must treat a compound with a lost hyphen ("LowCarbon")
   as a match risk; add it to the normalisation tests.
-- A docling-serve instance is a service to run, secure and keep at the same
-  pinned version as the clients. A version mismatch between client and server
-  must fail the import.
+- A docling-serve instance is a service to run and secure. The tool records
+  the server's version with every document; in a locked project a version
+  that differs from the lock fails the import before anything is uploaded
+  (decision 4a).
 - Model licences are separate from the MIT code licence and must be checked
   before the models are bundled.
 - Requires Python 3.10 or later across members that import `lens-extract`.
